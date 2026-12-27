@@ -1,21 +1,26 @@
 // LinguaVerse service worker — caches the app shell so the installed app
 // opens instantly and still launches offline. API calls always go to the
 // network (never cached) so data stays fresh and auth stays correct.
-const CACHE = 'linguaverse-v1';
+//
+// All paths are RELATIVE so the same file works both at the site root
+// (Docker / Render) and under a sub-path (GitHub Pages /linguaverse/).
+const CACHE = 'linguaverse-v2';
 const SHELL = [
-  '/',
-  '/index.html',
-  '/css/style.css',
-  '/js/app.js',
-  '/js/api.js',
-  '/js/views.js',
-  '/js/modules.js',
-  '/js/speech.js',
-  '/js/ui.js',
-  '/js/pwa.js',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './',
+  'index.html',
+  'css/style.css',
+  'js/app.js',
+  'js/api.js',
+  'js/local-backend.js',
+  'js/catalog.js',
+  'js/views.js',
+  'js/modules.js',
+  'js/speech.js',
+  'js/ui.js',
+  'js/pwa.js',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,8 +43,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Never cache the API — always hit the network.
-  if (url.pathname.startsWith('/api/')) return;
+  // Never intercept the API — it is handled in-page (static) or by the server.
+  if (url.pathname.includes('/api/')) return;
 
   // Navigations: network-first, fall back to the cached shell when offline.
   if (req.mode === 'navigate') {
@@ -47,10 +52,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/index.html', copy)).catch(() => {});
+          caches.open(CACHE).then((c) => c.put('index.html', copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('/index.html').then((r) => r || caches.match('/')))
+        .catch(() => caches.match('index.html').then((r) => r || caches.match('./')))
     );
     return;
   }
