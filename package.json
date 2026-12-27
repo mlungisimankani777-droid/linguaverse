@@ -5,7 +5,9 @@
   "description": "LinguaVerse — immersive multi-language learning platform (zero-dependency Node server + vanilla SPA + installable PWA).",
   "main": "server/server.js",
   "scripts": {
-    "start": "node server/server.js"
+    "start": "node server/server.js",
+    "build:catalog": "node tools/build-catalog.js",
+    "build:pages": "node tools/build-catalog.js && rm -rf docs && cp -r public docs"
   },
   "engines": {
     "node": ">=18"
