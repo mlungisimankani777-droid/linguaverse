@@ -1,0 +1,13 @@
+{
+  "name": "linguaverse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LinguaVerse — immersive multi-language learning platform (zero-dependency Node server + vanilla SPA + installable PWA).",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,22 @@
+# Render blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push this repo to GitHub, then "New +" -> "Blueprint" and pick the repo.
+services:
+  - type: web
+    name: linguaverse
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+    # Free instances use ephemeral storage: the JSON store resets on every
+    # redeploy/restart. To keep accounts & progress permanently, attach a
+    # persistent disk (paid) by uncommenting the block below.
+    # disk:
+    #   name: linguaverse-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
