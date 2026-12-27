@@ -43,6 +43,6 @@ window.addEventListener('appinstalled', () => {
 export function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('Service worker registration failed:', e));
+    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker registration failed:', e));
   });
 }
